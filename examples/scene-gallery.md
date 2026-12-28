@@ -128,6 +128,28 @@ One-take atmosphere portrait keyframes: focus has just pulled to her eyes as she
 
 ![18 Sunset terrace triptych](../images/18-sunset-terrace-triptych.webp)
 
+## Best-friends nine-grids (19–21)
+
+The same pair across all three grids — chin-length bob with round glasses and a cream cardigan, and long wavy hair with an olive trench coat — so the three scenes can chain into one series outing.
+
+### 19 — Best friends shopping street
+
+Arm in arm from behind, shop-window turn-back, discovering the camera, taiyaki with powdered sugar on her lip, heads together over a phone, silly frog hat, pulling a sleeve across the crosswalk, bubble teas toward the lens, reaching back to grab the phone at dusk.
+
+![19 Best friends shopping street nine-grid](../images/19-besties-shopping-street-nine-grid.webp)
+
+### 20 — Best friends choosing clothes
+
+Browsing the rack, mustard sweater held up for color, oversized blazer in the fitting room, floral dress twirl with the tag still flying, mirror faces, stuck zipper rescue, two identical white shirts, exhausted on the fitting-room bench, checkout hand blocking the lens.
+
+![20 Best friends clothing store nine-grid](../images/20-besties-clothing-store-nine-grid.webp)
+
+### 21 — Best friends record store
+
+Pushing the door open, flipping crates in window light, abstract sleeve discovery, sharing one pair of headphones, laughing then being shushed, hands sliding vinyl from its sleeve, sitting on the floor comparing records, sleeve toward the lens, leaving at dusk hugging the paper bag.
+
+![21 Best friends record store nine-grid](../images/21-besties-record-store-nine-grid.webp)
+
 ## Before / after: stricter no-enhancer pass
 
 The same three scenes regenerated with the newer rules applied explicitly: English-framework prompt, no polishing/beauty enhancement, character details and event locked separately. Top is BEFORE, bottom is AFTER. The difference is detail-level — pores, makeup wear, wet flyaways, pilling, and cat hair survive instead of being polished away.

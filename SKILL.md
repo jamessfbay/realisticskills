@@ -60,6 +60,7 @@ Modules in this skill can be switched with natural language; no commands to memo
 | Lived-in traces | On | 3–5 pre-recording traces plus fixed anchors | Keep the scene clean and simple |
 | BGM | Off | Add music fitting the topic while keeping ambience | Keep only on-site sound |
 | Schematic confirmation | Off | Show the nine-grid/keyframes to the user first and wait for confirmation | Preview internally and continue generating |
+| Series continuity | On for series characters, off for one-offs | Character bible + fixed-scene multi-angle assets; each episode reads from the bible and picks a camera angle | Design character and scene independently per video |
 
 Switch rules:
 
@@ -323,6 +324,45 @@ Real-life scene items:
 `ad-style talking to camera, continuous posing, furniture or props spawning/disappearing, background people melting, garbled signs, garbled small text, prop shape changing, dialogue contradicting action, character speaking onomatopoeia, camera losing the subject for a long time, operator's body entering frame without reason, subject knowing the surprise in advance, camera spoiling the reveal`
 
 Keep only the negative items relevant to this video. A negative list cannot replace positive causal design.
+
+## Series continuity: character bible and fixed-scene multi-angle assets
+
+A single video solves "does this clip look like real phone footage"; a series character must also solve "is episode 50 still the same person in the same home". For a virtual creator, a recurring character, or the same pair appearing repeatedly, build assets first, then make episodes.
+
+### Character bible (the text master)
+
+The character sheet locks the face; the bible locks who she is. One unchanging text profile; every episode's prompt reads values from it instead of reinventing her:
+
+- Name/handle, age impression, height, build
+- Face shape, hairstyle, hair color, signature details (moles, freckle placement, glasses, dimples)
+- Skin state: bare/ light makeup, degree of shine and redness
+- Signature clothing items, usual combinations, shoes, bag
+- Pet: species, coat, where it usually stays
+- Personality and habits: speech style, sense of humor, fears, catchphrases
+- Voice description and where the approved voice track lives (a face reference cannot lock voice; see the sound section)
+
+Bible changes are explicit events: a new hairstyle, moving house, or a new pet is plot, not generation drift. Record the change, update the bible and master sheet, and do not retro-edit old episodes.
+
+### Fixed-scene multi-angle assets
+
+The home is a series character's most important continuity asset. Do not re-describe the living room every episode; turn the fixed scene into a set of camera-angle reference images:
+
+- One or two angles per regularly used space — living room, bedroom, entryway, dining area, balcony — only as many as needed (for example six angles total).
+- Each angle fixes furniture positions, doors and windows, lamps, signature props (sofa, mushroom lamp, cat lounger, floor-to-ceiling window), and the default light direction and time of day.
+- Angle images lock space and props, not pose; where she stands, what she does, and what she wears are written per episode.
+- Before generating an episode, choose the angle and her position first, then write the event. If background and action do not fit, change the angle; do not move furniture to accommodate the action.
+- Away-from-home scenes (snow mountains, streets, shops) are one-off scenes and do not enter the fixed assets; but once she is back home, angles must match the assets, creating "went out and came back" continuity.
+- Fixed props may change only for a lived reason: a newly bought mug or a replaced blanket can appear, but once it appears it joins the asset list and stays in later episodes.
+
+### Series episode workflow
+
+1. Read from the character bible: face, hairstyle, signature items, pet.
+2. Choose a fixed angle or a one-off scene; confirm her position and the light's time of day.
+3. Write the episode as usual: recording motive, event, peak moment, stopping reason.
+4. After generation, check against the bible and angle images: face, hairstyle, furniture, props, pet position. Do not publish a drifted episode; fix the asset or regenerate.
+5. Write new stable elements (a new signature item, prop, or habit) back into the bible.
+
+Series continuity does not mean every episode looks the same. Outfits, time of day, mood, and events should change; identity and space should not. The audience recognizes "still her, still her home" while seeing life move forward.
 
 ## Generation strategy and quota
 
