@@ -6,13 +6,28 @@ The goal is not to make the person more "polished," but to make the viewer belie
 
 ## Core principle
 
-There is only one core question:
-
 > **Who is holding the phone? Why did they press record at this moment? What do they want to keep? And why do they stop here?**
 
-Once the reason for filming holds, gaze, positioning, dialogue pauses, camera reactions, and the ending form a natural causal chain. If the recording motive cannot be answered, redesign the event instead of compensating with skin, lighting, and hand-shake keywords.
+## A theory of candid phone video
 
-Key ideas:
+A candid clip tells two stories at once. One is what happened between the people in the scene. The other is how one of them came to record this particular part of it. A viewer can follow both when a glance, a sound, a change of framing, and even the cut have causes they can recognize.
+
+![Recording motive leads to event causality, then to operator perspective. Continuity keeps the same people, props, and place recognizable across all three.](images/candid-video-framework.webp)
+
+| Element | What it explains | How to use it |
+|---|---|---|
+| **Recording motive** | Why this person keeps this stretch of time. Their relationship gives the moment meaning, and their next action gives it an ending. | Name the person holding the phone, what they hope to keep, and what finally draws them away from filming. |
+| **Event causality** | Why the subject reacts at this instant. A sound, sight, or touch changes what they know or what they are doing. | Choose one peak. Work backward to the earliest cue the subject could notice, then give them time to look, recognize it, and respond. |
+| **Operator perspective** | How the event reaches the viewer. The operator has a particular position, line of sight, and reaction time. The microphone travels with them. | Describe what the operator can anticipate and what catches them by surprise. Time the framing or focus change to that discovery. Place each voice and object sound at its distance from the phone. |
+| **Continuity** | How the viewer recognizes the same people and place as the action unfolds. Earlier actions leave traces, and later actions can change them. | Across every beat, track identity, layout, and prop state. Two cups on a bench suggest an earlier stop. A leaf can move from the path into the foreground once someone picks it up. |
+
+### Reading a scene through the framework
+
+In *Autumn Date*, the boyfriend raises his phone to film the ginkgo avenue. His partner is walking ahead. He calls her name, she turns, and her puzzled look becomes a smile when she notices the phone. Later, she brings a leaf so close that focus slips and his wrist wobbles. She reaches for the phone herself, giving the clip its ending. The same leaf connects what she does on the path to what briefly fills his frame. [Read the timed scene](examples/autumn-date.md).
+
+Try having her smile into the lens before he calls her name. She now appears to know she is being filmed, and the call loses its purpose. To recover the moment of discovery, keep the pause between hearing her name and recognizing the phone. If the timing works but the leaf changes shape across a cut, check the prop reference. The first problem concerns what she knows. The second concerns what the viewer can recognize.
+
+## From theory to prompts
 
 - **One event, one peak reaction.** Derive the timeline backward from the peak; each segment contains one main change, with causal order `stimulus → gaze → action → expression reaction → camera reacts half a beat late`.
 - **The camera operator is a character** — relationship, height, emotion, knowledge boundary, physical state — even if their body never appears.
@@ -93,6 +108,7 @@ muse-real-person-skill/
 │   ├── autumn-date.md         # worked example with a ready-to-use prompt
 │   └── scene-gallery.md       # numbered 01-18 gallery with descriptions
 └── images/
+    ├── candid-video-framework.webp # illustrated framework for candid phone video
     ├── 01-rainy-convenience-store.webp
     ├── 02-seaside-bicycle-morning.webp
     ├── 03-christmas-gift-surprise.webp
