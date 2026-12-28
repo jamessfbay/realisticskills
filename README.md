@@ -1,4 +1,4 @@
-# muse-real-person-skill
+# muse-real-life-skill
 
 A skill for making AI person videos feel like real life: lived-in, phone-shot, candid footage instead of polished ads and posters.
 
@@ -173,7 +173,7 @@ Before/after with the stricter no-enhancer rules (top BEFORE, bottom AFTER):
 ## Repository structure
 
 ```text
-muse-real-person-skill/
+muse-real-life-skill/
 ├── README.md                  # this file
 ├── SKILL.md                   # the full skill (English)
 ├── examples/
