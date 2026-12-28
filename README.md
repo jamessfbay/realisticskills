@@ -4,6 +4,8 @@ A skill for making AI person videos feel like real life: lived-in, phone-shot, c
 
 The goal is not to make the person more "polished," but to make the viewer believe: **these people were already living there before recording started, and their life continues after it ends.**
 
+[Theory](#a-theory-of-candid-phone-video) · [Technical architecture](#technical-architecture) · [Quick start](#quick-start)
+
 ## Core principle
 
 > **Who is holding the phone? Why did they press record at this moment? What do they want to keep? And why do they stop here?**
@@ -39,6 +41,32 @@ Try having her smile into the lens before he calls her name. She now appears to 
 - **Nine-grid first for candid work, crop panels for generation.** Never feed the whole grid to a video model. Atmosphere one-takes lock first/peak/ending frames instead.
 - **Dual-output prompts**: a character/prop setup-image prompt and a video prompt, produced separately. For overseas models, English framework + original-language dialogue in quotes.
 - **No enhancer**: turn off Prompt Enhancer / beauty polishing when generating the character master, or freckles, pores, oil shine, flyaways, and pilling get polished back into an influencer face.
+
+## Technical architecture
+
+The skill lives in one file. The YAML front matter in `SKILL.md` gives its name, `muse-real-person`, and describes the requests it applies to. The Markdown body tells the assistant how to turn a brief into prompts, choose references, and review the result. The host supplies the image and video generation tools. [Read the skill definition](SKILL.md).
+
+![Default workflow from a user brief through mode selection and scene planning. The setup-image prompt produces references. Those references and the video prompt feed the video model. Review covers both frames and audio.](images/skill-architecture.svg)
+
+### How the brief becomes a scene plan
+
+A brief can be a sentence or a detailed shot request with reference images. The assistant chooses a mode from the subject. Explicit requirements take priority over active switches, which take priority over defaults. Asking for a single take with no storyboard skips the usual candid nine-grid. Turning off the master switch sends the original brief forward with any explicitly requested options. [Three modes](SKILL.md#three-modes) · [Switch rules](SKILL.md#switches-turn-modules-onoff-by-description).
+
+The first planning artifact is the **recording motive card**. It specifies who films, why recording starts, what each person knows, the peak reaction, why recording stops, and what happens outside the clip. Working backward from the peak gives each timed beat one change to stage. The same plan determines which details need a visual reference and which belong in the video instructions. [Production order](SKILL.md#production-order).
+
+### What reaches the generator
+
+| Artifact | Responsibility | Example from *Autumn Date* |
+|---|---|---|
+| Setup-image prompt | Specifies the character and prop details that should carry across shots. Existing references can supply these details. | The character sheet establishes the brown knit sweater and ivory skirt for all five segments. |
+| Reference images | Each image has a stated purpose. A multi-segment candid scene uses individual crops from the preview grid. An atmosphere one-take can use opening, peak, and ending keyframes. | The park's first frame establishes the bench position and the direction of the afternoon light. |
+| Video prompt | Combines the requested format with the event, reference purposes, timed actions, camera behavior, sound, continuity, and scene-specific failures to avoid. | From 12 to 16 seconds, the leaf approaches the lens, the operator steps back, and focus hesitates between the leaf and her eyes. |
+
+By default, the assistant writes the setup-image prompt and video prompt separately. Turning off dual output combines them. The exact field order and a filled-in video prompt are available in the [prompt structure](SKILL.md#prompt-structure) and the [timed example](examples/autumn-date.md).
+
+### Generation and review
+
+Before generation, the assistant checks duration, reference limits, and available quota. If quota blocks a run, the character sheet, first frame, and prompts are the materials to save for resuming. After generation, the assistant inspects keyframes or a contact sheet and listens to the audio. It identifies the time and type of each defect so the fix can be local. For example, if the picture works but the voice is too loud, adjust the audio track and preserve the picture. [Generation strategy](SKILL.md#generation-strategy-and-quota) · [Pre-delivery checks](SKILL.md#pre-delivery-checks).
 
 ## Three modes
 
@@ -109,6 +137,7 @@ muse-real-person-skill/
 │   └── scene-gallery.md       # numbered 01-18 gallery with descriptions
 └── images/
     ├── candid-video-framework.webp # illustrated framework for candid phone video
+    ├── skill-architecture.svg      # technical workflow and prompt outputs
     ├── 01-rainy-convenience-store.webp
     ├── 02-seaside-bicycle-morning.webp
     ├── 03-christmas-gift-surprise.webp
