@@ -1,16 +1,16 @@
-# Scene Gallery: 18 Concept Trials
+# Scene Gallery: 21 Concept Trials
 
-These 18 image sets are concept trials generated with the skill's method. They fall into three kinds:
+These 21 image sets explore three storyboard formats.
 
 - **Triptych keyframes (01–08, 18)** — first frame, peak frame, ending frame; suited to a one-take or single event.
-- **Nine-grid storyboards (09–13)** — a complete event line in 3×3 panels; suited to multi-segment candid work.
+- **Nine-grid storyboards (09–13, 19–21)** — an event shown in nine panels, suited to multi-segment candid work.
 - **Selfie nine-grids (14–17)** — front-camera mode: her arm enters the frame, slight wide-angle distortion, imperfect framing, no beauty-filter look.
 
-> **Important:** the 18 sets do **not** share one unified face or hairstyle; they are different-scene concept trials. Before turning any selected scene into video, re-lock face, hairstyle, and outfit with a character master (see [SKILL.md](../SKILL.md)).
+> Scenes 01–18 explore different characters and settings. Scenes 19–21 follow the same two friends across three locations. Before turning a selected scene into video, lock face, hairstyle, and outfit with a character master (see [SKILL.md](../SKILL.md)).
 >
 > For nine-grids, **crop the selected panels** and use them as first-frame/keyframe references. Never feed the whole grid to a video model, or it may inherit the grid and separator lines.
 
-![Contact sheet of all 18 scenes](../images/contact-sheet.jpg)
+![Contact sheet of scenes 01–18](../images/contact-sheet.jpg)
 
 ## Triptych keyframes
 

@@ -4,7 +4,7 @@ A skill for making AI person videos feel like real life: lived-in, phone-shot, c
 
 The goal is not to make the person more "polished," but to make the viewer believe: **these people were already living there before recording started, and their life continues after it ends.**
 
-[The skill and the user brief](#the-skill-and-the-user-brief) · [Theory](#a-theory-of-candid-phone-video) · [Technical architecture](#technical-architecture) · [Quick start](#quick-start)
+[The skill and the user brief](#the-skill-and-the-user-brief) · [Theory](#a-theory-of-candid-phone-video) · [Technical architecture](#technical-architecture) · [Series continuity](#series-continuity) · [Quick start](#quick-start)
 
 ## The skill and the user brief
 
@@ -90,6 +90,27 @@ By default, the assistant writes the setup-image prompt and video prompt separat
 
 Before generation, the assistant checks duration, reference limits, and available quota. If quota blocks a run, the character sheet, first frame, and prompts are the materials to save for resuming. After generation, the assistant inspects keyframes or a contact sheet and listens to the audio. It identifies the time and type of each defect so the fix can be local. For example, if the picture works but the voice is too loud, adjust the audio track and preserve the picture. [Generation strategy](SKILL.md#generation-strategy-and-quota) · [Pre-delivery checks](SKILL.md#pre-delivery-checks).
 
+## Series continuity
+
+When a character comes home after three episodes away, viewers may recognize her round glasses and remember which side of the sofa the window is on. The skill uses two kinds of reference to preserve those details. Series continuity is on by default for recurring characters and off for one-off videos.
+
+| Reference | What to record | How to use it in an episode |
+|---|---|---|
+| **Character bible** | A written profile of appearance, signature clothing, habits, speech, and recurring details such as a pet. Keep the character sheet and a pointer to the approved voice track alongside it. | Read the profile before writing the scene. It can establish a friend's round glasses and way of speaking while leaving today's outfit and dialogue open. |
+| **Camera angles for recurring spaces** | One or two reference views of a frequently used room, showing doors, windows, furniture, key props, and the usual direction of light. | Choose a view that fits the action, then place the character in it. A visit to a shop can use a one-off setting. On returning home, pick up the room references again. |
+
+![Series continuity workflow with an illustrative room plan. Two camera positions share the same sofa and window. Review the episode against the character and location references, then record lasting changes for future episodes.](images/series-continuity.svg)
+
+**For each episode**, read the character bible, choose a location and angle, then plan why recording starts, which moment matters, and why it ends. Compare the resulting frames with the references. If the sofa jumps across the room, correct the shot. If the character buys a mug and keeps it, note its first appearance in the bible and update the room reference for future episodes. On a live shoot, these views can also help a camera operator find the original position on a return visit. [Full series workflow](SKILL.md#series-episode-workflow).
+
+### The same two friends in three places
+
+In storyboards 19–21, look for the short bob and round glasses as the friends move from the shopping street to a fitting room and then a record shop. Trying on a blazer changes the outfit for a reason the viewer can see. Sharing headphones in the next location gives the pair a new action while keeping them recognizable. These three grids illustrate character continuity on an outing. The room diagram above is a separate planning example. [Scene-by-scene notes](examples/scene-gallery.md#best-friends-nine-grids-1921).
+
+| 19 · Shopping street | 20 · Clothing store | 21 · Record store |
+|---|---|---|
+| ![The two friends share a snack and try on a frog hat](images/19-besties-shopping-street-nine-grid.webp) | ![The same friends browse clothes and try them on](images/20-besties-clothing-store-nine-grid.webp) | ![The pair browse records and share headphones](images/21-besties-record-store-nine-grid.webp) |
+
 ## Three modes
 
 | Mode | For | Core |
@@ -115,6 +136,7 @@ Modules can be switched with natural language — "turn off the nine-grid this t
 | Lived-in traces | On | 3–5 traces + fixed anchors | Clean, simple scene |
 | BGM | Off | Music fitting the topic, ambience kept | On-site sound only |
 | Schematic confirmation | Off | Show storyboard and wait for confirmation | Internal preview, keep generating |
+| Series continuity | On for recurring characters, off for one-offs | Reuse the character bible and recurring location views across episodes | Plan the character and location independently for each video |
 
 Full switch rules are in [SKILL.md](SKILL.md).
 
@@ -122,14 +144,14 @@ Full switch rules are in [SKILL.md](SKILL.md).
 
 1. Read [SKILL.md](SKILL.md) — the full method: recording motive card, timeline, references, gaze, operator, lived-in traces, light/imaging, imperfection system, prop feasibility, sound, negative list, generation strategy, prompt structure, and pre-delivery checks.
 2. See a complete worked example in [examples/autumn-date.md](examples/autumn-date.md) — event design plus a ready-to-use 20-second prompt.
-3. Browse [examples/scene-gallery.md](examples/scene-gallery.md) for 18 scene concept trials (triptychs, nine-grids, selfie nine-grids) and before/after comparisons.
+3. Browse [examples/scene-gallery.md](examples/scene-gallery.md) for 21 scene concepts, including three connected best-friends storyboards and before/after comparisons of selected earlier scenes.
 4. Give the skill a one-sentence topic; it expands internally into a setup-image prompt and a video prompt, previews with a nine-grid or keyframes when appropriate, and generates.
 
 ## Gallery
 
-All 18 scenes at a glance:
+The contact sheet covers scenes 01–18. The three newer storyboards appear together in [Series continuity](#the-same-two-friends-in-three-places).
 
-![Contact sheet of all 18 scenes](images/contact-sheet.jpg)
+![Contact sheet of scenes 01–18](images/contact-sheet.jpg)
 
 A few highlights — full gallery with descriptions in [examples/scene-gallery.md](examples/scene-gallery.md):
 
@@ -142,7 +164,7 @@ A few highlights — full gallery with descriptions in [examples/scene-gallery.m
 | ![18 Sunset terrace triptych](images/18-sunset-terrace-triptych.webp) | ![03 Christmas gift surprise](images/03-christmas-gift-surprise.webp) |
 | 18 — Sunset terrace (atmosphere one-take) | 03 — Christmas gift surprise (triptych) |
 
-> The 18 sets do not share one unified face or hairstyle; they are different-scene concept trials. Before turning a selected scene into video, re-lock face, hairstyle, and outfit with a character master. For nine-grids, crop selected panels — never feed the whole grid to a video model.
+> Scenes 01–18 explore different characters and settings. Scenes 19–21 follow the same two friends. Before turning a selected scene into video, lock face, hairstyle, and outfit with a character master, then crop the individual panels you want to use as references.
 
 Before/after with the stricter no-enhancer rules (top BEFORE, bottom AFTER):
 
@@ -156,10 +178,11 @@ muse-real-person-skill/
 ├── SKILL.md                   # the full skill (English)
 ├── examples/
 │   ├── autumn-date.md         # worked example with a ready-to-use prompt
-│   └── scene-gallery.md       # numbered 01-18 gallery with descriptions
+│   └── scene-gallery.md       # numbered 01–21 gallery with descriptions
 └── images/
     ├── candid-video-framework.webp # illustrated framework for candid phone video
     ├── skill-architecture.svg      # technical workflow and prompt outputs
+    ├── series-continuity.svg       # character and room references across episodes
     ├── 01-rainy-convenience-store.webp
     ├── 02-seaside-bicycle-morning.webp
     ├── 03-christmas-gift-surprise.webp
@@ -178,7 +201,10 @@ muse-real-person-skill/
     ├── 16-selfie-home-cat-nine-grid.webp
     ├── 17-selfie-train-trip-nine-grid.webp
     ├── 18-sunset-terrace-triptych.webp
-    ├── contact-sheet.jpg      # all 18 scenes on one sheet
+    ├── 19-besties-shopping-street-nine-grid.webp
+    ├── 20-besties-clothing-store-nine-grid.webp
+    ├── 21-besties-record-store-nine-grid.webp
+    ├── contact-sheet.jpg      # scenes 01–18 on one sheet
     └── compare/               # before/after no-enhancer comparisons
         ├── compare-01-rainy-convenience.jpg
         ├── compare-05-hokkaido-snow.jpg

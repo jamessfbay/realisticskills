@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="542" viewBox="0 0 840 542" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">Keeping a series consistent across episodes</title>
+  <desc id="desc">A hypothetical living room shown from above has a sofa, a window and two phone positions with different views of the same sofa. Read the character bible for every episode. At home choose a saved view, or plan a fresh view for an outing. Review the result against the references and carry lasting changes forward from the episode where they happen.</desc>
+  <defs>
+    <style>
+      text { fill: #282e29; font-family: Arial, Helvetica, sans-serif; }
+      .title { font: bold 31px Georgia, 'Times New Roman', serif; }
+      .heading { font: bold 22px Georgia, 'Times New Roman', serif; }
+      .body { font-size: 17px; }
+      .key { font-size: 17px; font-weight: bold; }
+      .map-label { font-size: 16px; font-weight: bold; }
+      .a { fill: #245745; }
+      .b { fill: #884718; }
+      .light { fill: #fffdf6; }
+      .wall { fill: none; stroke: #535b53; stroke-width: 4; stroke-linecap: square; }
+      .sofa { fill: #e3d6bb; stroke: #6b614f; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="840" height="542" rx="14" fill="#f8f5ec"/>
+  <text class="title" x="30" y="49">Keeping a series consistent</text>
+  <path d="M30 66H810" stroke="#c5bca9"/>
+
+  <g aria-label="Two camera angles in one hypothetical room">
+    <rect x="30" y="85" width="399" height="312" rx="9" fill="#fffdf6" stroke="#c4baaa"/>
+    <text class="heading" x="49" y="118">Two views of the same room</text>
+    <text class="body" x="49" y="145">Example floor plan</text>
+    <rect x="56" y="187" width="346" height="175" fill="#f4f0e3"/>
+
+    <!-- Shaded fields of view point from the two phones toward the fixed sofa. -->
+    <path d="M99 325L68 192L186 192Z" fill="#5d997e" opacity=".22"/>
+    <path d="M342 315L102 232L156 192Z" fill="#df9c50" opacity=".28"/>
+    <path d="M99 325L68 192M99 325L186 192" fill="none" stroke="#51836c" stroke-dasharray="5 4"/>
+    <path d="M342 315L102 232M342 315L156 192" fill="none" stroke="#b3763c" stroke-dasharray="5 4"/>
+    <path class="wall" d="M255 187H56V362H402V187H357"/>
+    <g stroke="#4d716e" fill="none">
+      <path d="M255 184H357M255 190H357" stroke-width="2"/>
+      <path d="M255 183v8m51-8v8m51-8v8"/>
+    </g>
+    <text class="map-label" x="305" y="177" text-anchor="middle">Window</text>
+
+    <rect class="sofa" x="71" y="193" width="144" height="52" rx="7"/>
+    <rect class="sofa" x="81" y="199" width="124" height="11" rx="3"/>
+    <rect class="sofa" x="72" y="206" width="10" height="34" rx="3"/>
+    <rect class="sofa" x="204" y="206" width="10" height="34" rx="3"/>
+    <text class="map-label" x="143" y="233" text-anchor="middle">Sofa</text>
+
+    <g transform="translate(99 325) rotate(12)" fill="#245745" stroke="#fffdf6" stroke-width="1.5">
+      <rect x="-12" y="-5" width="24" height="10" rx="3"/>
+      <circle cx="6.5" cy="0" r="1.2" fill="#fffdf6" stroke="none"/>
+    </g>
+    <g transform="translate(342 315) rotate(-62)" fill="#884718" stroke="#fffdf6" stroke-width="1.5">
+      <rect x="-12" y="-5" width="24" height="10" rx="3"/>
+      <circle cx="6.5" cy="0" r="1.2" fill="#fffdf6" stroke="none"/>
+    </g>
+    <text class="map-label a" x="99" y="351" text-anchor="middle">Angle A</text>
+    <text class="map-label b" x="342" y="351" text-anchor="middle">Angle B</text>
+    <text class="body" x="49" y="385">Each angle has its own reference image.</text>
+  </g>
+
+  <g aria-label="Using the character and location references">
+    <text class="heading" x="453" y="115">Character bible</text>
+    <text class="body" x="453" y="143">Read the recurring traits, habits and</text>
+    <text class="body" x="453" y="167">approved voice reference for the cast.</text>
+    <path d="M453 188H809" stroke="#c5bca9"/>
+    <text class="heading" x="453" y="221">Choose the episode location</text>
+    <text class="key a" x="453" y="253">At home</text>
+    <text class="body" x="453" y="278">Pick a saved angle. Place the character</text>
+    <text class="body" x="453" y="301">where the action fits that view.</text>
+    <text class="key b" x="453" y="338">On an outing</text>
+    <text class="body" x="453" y="363">Build a view for this scene. The same</text>
+    <text class="body" x="453" y="386">character profile travels with the cast.</text>
+  </g>
+
+  <g aria-label="Review the episode and update the references">
+    <rect x="30" y="418" width="780" height="100" rx="9" fill="#314739"/>
+    <text class="heading light" x="51" y="451">Review and carry forward</text>
+    <text class="body light" x="51" y="478">Check the cast and setting against their references. If the story introduces a lasting</text>
+    <text class="body light" x="51" y="501">change, record when it happened and update the references for later episodes.</text>
+  </g>
+</svg>
