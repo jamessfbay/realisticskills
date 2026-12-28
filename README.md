@@ -4,7 +4,29 @@ A skill for making AI person videos feel like real life: lived-in, phone-shot, c
 
 The goal is not to make the person more "polished," but to make the viewer believe: **these people were already living there before recording started, and their life continues after it ends.**
 
-[Theory](#a-theory-of-candid-phone-video) · [Technical architecture](#technical-architecture) · [Quick start](#quick-start)
+[The skill and the user brief](#the-skill-and-the-user-brief) · [Theory](#a-theory-of-candid-phone-video) · [Technical architecture](#technical-architecture) · [Quick start](#quick-start)
+
+## The skill and the user brief
+
+The skill defines a reusable way to plan and review a shoot. The user brief gives that method a subject, a purpose, and constraints for this particular clip. A one-sentence idea is enough to begin. The user can also specify a creative decision as precisely as an exact line of dialogue or a camera position.
+
+| Source of a decision | Responsibility |
+|---|---|
+| **Skill framework** | Defines the questions every scene plan should answer, the available modes and defaults, and the checks to run on the result. For example, it asks what triggers a camera movement and how to check continuity across frames. |
+| **User brief** | Sets the creative intent for this shoot. That can include the event, whose point of view to use, details to preserve from a reference, or limits on duration, cuts, dialogue, and sound. An explicit instruction for this clip takes priority over switch settings and defaults. |
+| **The assistant applying the skill** | Turns those choices into a concrete plan. It can infer a gaze target or the sound of a moving object from the event. If an open question would change who the subject is or what the scene is about, it resolves that ambiguity with the user. |
+
+### One brief, one change
+
+> Film my grey tabby waking up on my pillow. Ten seconds, one take, no dialogue.
+
+The brief specifies the cat, the setting, the length of the take, and the absence of spoken lines. One possible plan starts on an ear twitch, follows the cat's paw with a small tilt as it stretches, and picks up the rustle of the pillowcase. The tilt and rustle are choices for this shoot. They satisfy two general rules in the skill. The paw gives the camera a reason to move, and its contact with the fabric gives the sound a source.
+
+Now add **“Keep the phone perfectly still.”** Frame the pillow wide enough at the outset for the paw to stretch into view. At review, a drifting frame is a defect because the user asked for a fixed shot. The same movement would have had a purpose in the first version.
+
+### Why divide the decisions this way?
+
+The user can spend a short brief on what makes a clip worth filming and rely on the skill to bring up timing, sound, and continuity on every shoot. The division also gives an editor a way to trace a bad result. A camera tilt in the fixed-shot version points back to a missed instruction in this brief. If props repeatedly change shape across unrelated shoots, the shared reference and continuity checks are the place to investigate. [See how the framework and brief feed the production workflow](#technical-architecture).
 
 ## Core principle
 
@@ -46,11 +68,11 @@ Try having her smile into the lens before he calls her name. She now appears to 
 
 The skill lives in one file. The YAML front matter in `SKILL.md` gives its name, `muse-real-person`, and describes the requests it applies to. The Markdown body tells the assistant how to turn a brief into prompts, choose references, and review the result. The host supplies the image and video generation tools. [Read the skill definition](SKILL.md).
 
-![Default workflow from a user brief through mode selection and scene planning. The setup-image prompt produces references. Those references and the video prompt feed the video model. Review covers both frames and audio.](images/skill-architecture.svg)
+![The reusable skill framework and the user brief feed mode selection and scene planning. The resulting visual references and video prompt guide generation. Review covers both frames and audio.](images/skill-architecture.svg)
 
 ### How the brief becomes a scene plan
 
-A brief can be a sentence or a detailed shot request with reference images. The assistant chooses a mode from the subject. Explicit requirements take priority over active switches, which take priority over defaults. Asking for a single take with no storyboard skips the usual candid nine-grid. Turning off the master switch sends the original brief forward with any explicitly requested options. [Three modes](SKILL.md#three-modes) · [Switch rules](SKILL.md#switches-turn-modules-onoff-by-description).
+The assistant chooses a mode from the subject and applies the settings for this request. Asking for a single take with no storyboard skips the usual candid nine-grid. Turning off the master switch sends the original brief forward with any explicitly requested options. [Three modes](SKILL.md#three-modes) · [Switch rules](SKILL.md#switches-turn-modules-onoff-by-description).
 
 The first planning artifact is the **recording motive card**. It specifies who films, why recording starts, what each person knows, the peak reaction, why recording stops, and what happens outside the clip. Working backward from the peak gives each timed beat one change to stage. The same plan determines which details need a visual reference and which belong in the video instructions. [Production order](SKILL.md#production-order).
 
