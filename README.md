@@ -1,0 +1,127 @@
+# muse-real-person-skill
+
+A skill for making AI person videos feel like real life: lived-in, phone-shot, candid footage instead of polished ads and posters.
+
+The goal is not to make the person more "polished," but to make the viewer believe: **these people were already living there before recording started, and their life continues after it ends.**
+
+## Core principle
+
+There is only one core question:
+
+> **Who is holding the phone? Why did they press record at this moment? What do they want to keep? And why do they stop here?**
+
+Once the reason for filming holds, gaze, positioning, dialogue pauses, camera reactions, and the ending form a natural causal chain. If the recording motive cannot be answered, redesign the event instead of compensating with skin, lighting, and hand-shake keywords.
+
+Key ideas:
+
+- **One event, one peak reaction.** Derive the timeline backward from the peak; each segment contains one main change, with causal order `stimulus → gaze → action → expression reaction → camera reacts half a beat late`.
+- **The camera operator is a character** — relationship, height, emotion, knowledge boundary, physical state — even if their body never appears.
+- **Every gaze needs a target.** The subject looks at people, objects, and events, not performing for an audience.
+- **Lived-in traces** (two different cups, opened packaging, a half-finished drink) prove life existed before recording. Use 3–5, plus fixed spatial anchors.
+- **Camera imperfections need triggers** — tracking lag, focus hunting, a wrist wobble from laughing. Character-geometry jitter (face drift, feature jumps) is an error, not realism.
+- **Lock references, not just the face**: character master, prop before/after states, scene first frame — each labeled with its purpose.
+- **Sound in three layers**: dialogue, object sounds, environment, with microphone distance. The operator's voice is closer and drier than the subject's. A face reference does not lock voice identity.
+- **Nine-grid first for candid work, crop panels for generation.** Never feed the whole grid to a video model. Atmosphere one-takes lock first/peak/ending frames instead.
+- **Dual-output prompts**: a character/prop setup-image prompt and a video prompt, produced separately. For overseas models, English framework + original-language dialogue in quotes.
+- **No enhancer**: turn off Prompt Enhancer / beauty polishing when generating the character master, or freckles, pores, oil shine, flyaways, and pilling get polished back into an influencer face.
+
+## Three modes
+
+| Mode | For | Core |
+|---|---|---|
+| **A. Real-life candid** (default) | Couples' daily life, friend POV, family, pets, shop visits, lifestyle product presentation, short dialogue drama | One event already happening; the subject lives inside it |
+| **B. Atmosphere portrait** | Seaside, sunset, street look-backs, selfie vlogs, solo emotional close-ups | One core dynamic, one dominant light, eye arc, skin imperfections, secondary physics — still with a reason for filming |
+| **C. Product / pet / food lifestyle** | Commerce, pets, food | Discovered through real use, never reciting selling points to camera; invariant features locked by reference |
+
+## Switches: turn modules on/off by description
+
+Modules can be switched with natural language — "turn off the nine-grid this time," "BGM on," "more imperfection," "reset to defaults." No scope stated means current task only; "from now on" changes the long-term default. Explicit specs for the current task always win over switch settings.
+
+| Switch | Default | When on | When off |
+|---|---|---|---|
+| Real-person master switch | On | The full recipe | Generate directly from the original description |
+| Nine-grid preview | Candid on, atmosphere one-take off | Nine-grid first, then crop panels | Lock first frame/keyframes, generate directly |
+| Character master | On when consistency matters | Four-panel character sheet first | Existing references or text only |
+| No-enhancer | On | Enhancer/beauty polishing off, details checked | Automatic polishing allowed |
+| Dual-output prompts | On | Setup prompt and video prompt separately | One combined prompt |
+| English framework | Overseas models on, Chinese-strong off | English framework + original-language dialogue in quotes | Full Chinese framework |
+| Imperfection system | On (moderate) | 1–3 items from each of six layers | No proactive pores/oil/pilling details |
+| Camera imperfections | On (1–2) | Motivated lag, focus hunting, wrist wobble | Stable, clean camera |
+| Lived-in traces | On | 3–5 traces + fixed anchors | Clean, simple scene |
+| BGM | Off | Music fitting the topic, ambience kept | On-site sound only |
+| Schematic confirmation | Off | Show storyboard and wait for confirmation | Internal preview, keep generating |
+
+Full switch rules are in [SKILL.md](SKILL.md).
+
+## Quick start
+
+1. Read [SKILL.md](SKILL.md) — the full method: recording motive card, timeline, references, gaze, operator, lived-in traces, light/imaging, imperfection system, prop feasibility, sound, negative list, generation strategy, prompt structure, and pre-delivery checks.
+2. See a complete worked example in [examples/autumn-date.md](examples/autumn-date.md) — event design plus a ready-to-use 20-second prompt.
+3. Browse [examples/scene-gallery.md](examples/scene-gallery.md) for 18 scene concept trials (triptychs, nine-grids, selfie nine-grids) and before/after comparisons.
+4. Give the skill a one-sentence topic; it expands internally into a setup-image prompt and a video prompt, previews with a nine-grid or keyframes when appropriate, and generates.
+
+## Gallery
+
+All 18 scenes at a glance:
+
+![Contact sheet of all 18 scenes](images/contact-sheet.jpg)
+
+A few highlights — full gallery with descriptions in [examples/scene-gallery.md](examples/scene-gallery.md):
+
+| | |
+|---|---|
+| ![01 Rainy convenience store](images/01-rainy-convenience-store.webp) | ![05 Hokkaido snow station](images/05-hokkaido-snow-station.webp) |
+| 01 — Rainy convenience store (triptych) | 05 — Hokkaido snow station (triptych) |
+| ![09 Autumn date nine-grid](images/09-autumn-date-nine-grid.webp) | ![16 Home cat selfie nine-grid](images/16-selfie-home-cat-nine-grid.webp) |
+| 09 — Autumn date (nine-grid, made into a 20s video) | 16 — Home cat selfie (selfie nine-grid) |
+| ![18 Sunset terrace triptych](images/18-sunset-terrace-triptych.webp) | ![03 Christmas gift surprise](images/03-christmas-gift-surprise.webp) |
+| 18 — Sunset terrace (atmosphere one-take) | 03 — Christmas gift surprise (triptych) |
+
+> The 18 sets do not share one unified face or hairstyle; they are different-scene concept trials. Before turning a selected scene into video, re-lock face, hairstyle, and outfit with a character master. For nine-grids, crop selected panels — never feed the whole grid to a video model.
+
+Before/after with the stricter no-enhancer rules (top BEFORE, bottom AFTER):
+
+![01 Rainy convenience store before/after](images/compare/compare-01-rainy-convenience.jpg)
+
+## Repository structure
+
+```text
+muse-real-person-skill/
+├── README.md                  # this file
+├── SKILL.md                   # the full skill (English)
+├── examples/
+│   ├── autumn-date.md         # worked example with a ready-to-use prompt
+│   └── scene-gallery.md       # numbered 01-18 gallery with descriptions
+└── images/
+    ├── 01-rainy-convenience-store.webp
+    ├── 02-seaside-bicycle-morning.webp
+    ├── 03-christmas-gift-surprise.webp
+    ├── 04-cat-steals-pillow.webp
+    ├── 05-hokkaido-snow-station.webp
+    ├── 06-taipei-night-market.webp
+    ├── 07-kitchen-pasta.webp
+    ├── 08-riverside-shiba.webp
+    ├── 09-autumn-date-nine-grid.webp
+    ├── 10-sakura-picnic-nine-grid.webp
+    ├── 11-summer-festival-nine-grid.webp
+    ├── 12-camping-morning-nine-grid.webp
+    ├── 13-aquarium-date-nine-grid.webp
+    ├── 14-selfie-commute-nine-grid.webp
+    ├── 15-selfie-seaside-sunset-nine-grid.webp
+    ├── 16-selfie-home-cat-nine-grid.webp
+    ├── 17-selfie-train-trip-nine-grid.webp
+    ├── 18-sunset-terrace-triptych.webp
+    ├── contact-sheet.jpg      # all 18 scenes on one sheet
+    └── compare/               # before/after no-enhancer comparisons
+        ├── compare-01-rainy-convenience.jpg
+        ├── compare-05-hokkaido-snow.jpg
+        └── compare-16-home-cat-selfie.jpg
+```
+
+## Notes on AI disclosure
+
+The people and events produced with this skill are fictional. Label generated content as AI-generated where platform rules require it. Do not package fictional people as real buyers, real partners, or real user reviews; advertising and PR require explicit disclosure.
+
+## License
+
+License to be chosen by the repository owner.
