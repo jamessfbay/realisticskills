@@ -1,9 +1,9 @@
-# Scene Gallery: 21 Concept Trials
+# Scene Gallery: 22 Concept Trials
 
-These 21 image sets explore three storyboard formats.
+These 22 image sets explore three storyboard formats.
 
 - **Triptych keyframes (01–08, 18)** — first frame, peak frame, ending frame; suited to a one-take or single event.
-- **Nine-grid storyboards (09–13, 19–21)** — an event shown in nine panels, suited to multi-segment candid work.
+- **Nine-grid storyboards (09–13, 19–22)** — an event shown in nine panels, suited to multi-segment candid work.
 - **Selfie nine-grids (14–17)** — front-camera mode: her arm enters the frame, slight wide-angle distortion, imperfect framing, no beauty-filter look.
 
 > Scenes 01–18 explore different characters and settings. Scenes 19–21 follow the same two friends across three locations. Before turning a selected scene into video, lock face, hairstyle, and outfit with a character master (see [SKILL.md](../SKILL.md)).
@@ -149,6 +149,12 @@ Browsing the rack, mustard sweater held up for color, oversized blazer in the fi
 Pushing the door open, flipping crates in window light, abstract sleeve discovery, sharing one pair of headphones, laughing then being shushed, hands sliding vinyl from its sleeve, sitting on the floor comparing records, sleeve toward the lens, leaving at dusk hugging the paper bag.
 
 ![21 Best friends record store nine-grid](../images/21-besties-record-store-nine-grid.webp)
+
+### 22 — Family Bali villa pool
+
+Japanese parents with an older son and younger daughter at a Southeast Asia villa infinity pool: arriving with towels and mango, cannonball, splash on the lens, father catching the daughter's jump, floating ring, headfirst dive, water fight, watermelon and coconut break, golden-hour family wave with a wet hand reaching for the lens.
+
+![22 Family Bali villa pool nine-grid](../images/22-family-bali-villa-pool-nine-grid.webp)
 
 ## Before / after: stricter no-enhancer pass
 
