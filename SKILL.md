@@ -158,6 +158,8 @@ Lock separately anything that would break continuity if it changed:
 
 More references is not better. Label each one's purpose: `character identity`, `prop closed state`, `prop open state`, `scene first frame`. Do not make the generator guess what each image controls.
 
+Detail-level fidelity rule: one photo per element that must stay faithful, one dedicated close-up per small detail. A detail without its own close-up gets invented by the model and can morph mid-video (a double-heart pendant becoming a single heart). For small structures such as pendant shape, engraving, clasps, or patterns, either supply a dedicated close-up or simplify the action so it cannot be seen clearly enough to break; do not expect one line of text to lock it.
+
 #### First frame
 
 The character sheet answers "who is she"; the first frame answers "where is she when recording starts."
@@ -298,6 +300,12 @@ Do not put onomatopoeia such as "ガサガサ" or "哗啦啦" into character dia
 
 Dialogue should be short and colloquial, keeping pauses, corrections, laughter, and silence. Do not make characters explain the plot or introduce a product. If one line can expose the state, do not use three lines of explanation.
 
+Three hard techniques for writing lines:
+
+- **Unfinished sentences**: real conversation gets interrupted or trails off; one half-finished line reads more like life than complete sentences throughout.
+- **Start on the tail of a laugh**: a line begins while the previous laughter is still fading, not after it fully stops; slight overlap between two speakers works the same way.
+- **End on a gesture**: the last beat is a spontaneous action (shoving the camera operator, reaching for the phone, turning away); dialogue ends before the gesture, and recording stops mid-life, not on a line or a freeze.
+
 #### Voice cannot be locked by a face
 
 - A reference image constrains the face only; it cannot determine the voice.
@@ -391,6 +399,21 @@ Organize in this order; do not knead every detail into one lump:
 [Continuity] Face, outfit, prop states, furniture positions, light, pace unchanged throughout
 [Avoid] Base negative items + this scene's specific failure items
 ```
+
+For a short video (around 15 seconds), a fixed ten-block skeleton can be reused: keep the order, swap only the content.
+
+1. **Documentary opener**: one sentence of framing — an unguarded moment of real life, candid vertical phone footage shot by someone who was there.
+2. **Precise place and moment**: city + weekday + month + time of day, not an adjective place like "cozy apartment".
+3. **Character**: name, age, pointing at the character master, outfit and worn details.
+4. **Who is filming**: operator identity and position, stays off camera, honest handheld plus one specific small mistake.
+5. **Prop/product**: name every reference image with "keep exactly as in @ImageN".
+6. **Living set**: ordinary light source, messy objects, background left alive.
+7. **Camera flaws and no acting**: framing a beat late, autofocus hunts once; no poses, no presenting, no theatrical acting.
+8. **Sound**: live-sound list, two distinguishable voices, each line once in order, hesitations and breaths kept, no music.
+9. **Timing blocks**: three coarse segments, each one physical action plus one short line, including an unfinished sentence.
+10. **Ending**: life carries on as recording stops, natural motion and exposure, no slow motion, subtitles, logos, or camera interface.
+
+When changing topic, swap place, character, prop, and lines; leave the camera and sound sentences alone — they are the load-bearing walls of realism.
 
 Choose prompt language by model, not one-size-fits-all:
 
